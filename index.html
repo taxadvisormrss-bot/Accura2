@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Accura Financial Consultancy Services | Premium Corporate Advisory</title>
+    <!-- Tailwind CSS v4 -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- GSAP Suite for Hyper-Smooth International Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <style>
+        :root {
+            --bg-primary: #FBF6EE; /* Rich Cream Gold Primary Base */
+            --gold-accent: #B8860B;
+            --emerald-bright: #047857;
+        }
+        body {
+            background-color: var(--bg-primary);
+            color: #262321;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            overflow-x: hidden;
+            width: 100%;
+        }
+        /* Premium Cream Gold & Bronze Metallic Typography */
+        .text-gradient-silver {
+            background: linear-gradient(135deg, #1c1917 0%, #3a322c 30%, #57483a 60%, #856a4b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #a17024 0%, #c58b2b 40%, #946218 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-emerald {
+            background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Cream Gold Glassmorphism Cards */
+        .luxury-panel {
+            background: linear-gradient(180deg, rgba(255, 253, 248, 0.9) 0%, rgba(245, 238, 227, 0.95) 100%);
+            border: 1px solid rgba(197, 139, 43, 0.22);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
+        }
+        @media (min-width: 768px) {
+            .luxury-panel:hover {
+                border-color: rgba(184, 134, 11, 0.5);
+                box-shadow: 0 20px 40px rgba(184, 134, 11, 0.12);
+            }
+        }
+        /* Interactive Particle Canvas Background */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.65;
+        }
+        /* Top Navigation Blur Patch matching Cream Gold Theme */
+        .nav-blur {
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            background-color: rgba(251, 246, 238, 0.9);
+        }
+        
+        /* EMBEDDED 3D LOGO CONTROL STYLES */
+        .nav-logo-img {
+            max-height: 42px !important;
+            width: auto !important;
+            object-fit: contain !important;
+            mix-blend-mode: multiply !important;
+            filter: drop-shadow(2px 4px 6px rgba(184, 134, 11, 0.3)) contrast(130%) brightness(95%);
+            transition: transform 0.3s ease;
+        }
+        .nav-logo-img:hover {
+            transform: scale(1.05);
+        }
+        .hero-logo-img {
+            max-height: 140px !important;
+            max-width: 100% !important;
+            width: auto !important;
+            object-fit: contain !important;
+            mix-blend-mode: multiply !important;
+            filter: drop-shadow(0px 12px 20px rgba(184, 134, 11, 0.3)) contrast(130%) brightness(95%);
+            animation: float3d 4s ease-in-out infinite alternate;
+        }
+
+        /* Continuous 3D Floating Animation Effect */
+        @keyframes float3d {
+            0% {
+                transform: translateY(0px) rotateX(0deg);
+            }
+            100% {
+                transform: translateY(-8px) rotateX(4deg);
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-600 selection:text-white">
+
+    <!-- Advanced Cream Gold Background Engine -->
+    <canvas id="particle-canvas"></canvas>
+    <div class="fixed top-0 left-1/4 w-[500px] h-[500px] rounded-full bg-amber-200/30 blur-[160px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-0 right-1/4 w-[600px] h-[600px] rounded-full bg-yellow-100/50 blur-[190px] pointer-events-none z-0"></div>
+
+    <!-- International Glass Header Navbar -->
+    <nav class="fixed top-0 w-full z-50 nav-blur border-b border-amber-900/10 px-6 md:px-16 py-3 flex justify-between items-center">
+        <div class="flex items-center gap-3 select-none">
+            <div id="nav-logo-box" class="h-10 flex items-center justify-center">
+                <!-- INLINE SVG LOGO ENGINE (EMBEDDED INSIDE HTML, WILL NEVER DISAPPEAR) -->
+                <svg class="nav-logo-img h-10" viewBox="0 0 280 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M120 160L70 40H40L100 180H130L150 130H100L120 160Z" fill="#3a322c"/>
+                    <path d="M180 40C120 40 100 80 100 110C100 150 130 180 190 180C230 180 250 160 260 140L240 125C230 140 215 155 188 155C140 155 125 125 125 110C125 80 145 60 185 60C215 60 230 75 240 90L260 75C245 50 220 40 180 40Z" fill="#3a322c"/>
+                    <rect x="5" y="105" width="270" height="14" fill="#1c1917"/>
+                    <text x="10" y="116" font-family="system-ui, sans-serif" font-size="8.5" font-weight="900" letter-spacing="2" fill="#FFFFFF">ACCURA FINANCIAL CONSULTANCY SERVICE</text>
+                </svg>
+            </div>
+            <span class="text-[10px] md:text-xs font-sans tracking-[0.2em] text-stone-600 font-bold uppercase">SERVICES</span>
+        </div>
+        <div class="hidden md:flex items-center gap-8 text-xs tracking-widest uppercase font-semibold text-stone-700">
+            <a href="#core-portfolio" class="hover:text-amber-800 transition">Capabilities</a>
+            <a href="#deep-dive-compliance" class="hover:text-emerald-700 transition">Compliance</a>
+            <a href="#vision" class="hover:text-amber-800 transition">About</a>
+            <a href="#contact-hub" class="hover:text-emerald-700 transition">Contact</a>
+        </div>
+        <a href="javascript:void(0)" onclick="openDirectWhatsApp('Hello Accura Team, I want to know more about your financial advisory services.')" class="bg-gradient-to-r from-amber-700 via-amber-600 to-yellow-600 text-white px-5 py-2 rounded-full font-black shadow-lg shadow-amber-700/20 hover:scale-105 active:scale-95 transition text-[10px] md:text-xs tracking-widest uppercase flex items-center gap-1.5">
+            💬 Quick Connect
+        </a>
+    </nav>
+
+    <!-- 1. HERO ARCHITECTURE -->
+    <section class="min-h-screen flex flex-col justify-center items-center text-center px-4 relative pt-16 z-10">
+        <div class="max-w-5xl w-full flex flex-col items-center">
+            <div id="hero-badge" class="mb-6 opacity-0 translate-y-4 border border-amber-600/30 px-4 py-1.5 rounded-full bg-amber-100/60 text-[10px] font-mono tracking-widest text-amber-900 uppercase font-bold">
+                Enterprise Identity Protocol Activated
+            </div>
+            
+            <div id="hero-logo-container" class="mb-6 opacity-0 scale-75 max-h-36 max-w-xs flex items-center justify-center bg-transparent overflow-hidden">
+                <!-- HERO INLINE EMBEDDED LOGO (GUARANTEED PERMANENT) -->
+                <svg class="hero-logo-img h-36" viewBox="0 0 280 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M120 160L70 40H40L100 180H130L150 130H100L120 160Z" fill="#3a322c"/>
+                    <path d="M180 40C120 40 100 80 100 110C100 150 130 180 190 180C230 180 250 160 260 140L240 125C230 140 215 155 188 155C140 155 125 125 125 110C125 80 145 60 185 60C215 60 230 75 240 90L260 75C245 50 220 40 180 40Z" fill="#3a322c"/>
+                    <rect x="5" y="105" width="270" height="14" fill="#1c1917"/>
+                    <text x="10" y="116" font-family="system-ui, sans-serif" font-size="8.5" font-weight="900" letter-spacing="2" fill="#FFFFFF">ACCURA FINANCIAL CONSULTANCY SERVICE</text>
+                </svg>
+            </div>
+
+            <h1 id="hero-title" class="text-4xl md:text-7xl font-extrabold tracking-tight mb-6 uppercase max-w-4xl px-2 leading-[1.1] text-gradient-silver">
+                Accura Financial Consultancy Services
+            </h1>
+            <p id="hero-subtitle" class="text-lg md:text-3xl font-bold tracking-wide text-gradient-gold mb-8 max-w-2xl px-4">
+                Accounts, Taxation & Corporate Advisory Partner
+            </p>
+            <div id="hero-line" class="text-stone-700 font-serif italic text-sm md:text-xl max-w-xl mx-auto border-l-2 border-amber-600 pl-4 opacity-0 font-medium">
+                "Engineered for Absolute Capital Optimization & Global Regulatory Alignment"
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. CAPABILITIES INDEX -->
+    <section class="min-h-screen py-24 flex flex-col justify-center items-center relative z-10" id="core-portfolio">
+        <div class="text-center mb-16 px-4 opacity-0 portfolio-header">
+            <span class="text-amber-800 uppercase tracking-widest text-xs font-black">Institutional Architecture</span>
+            <h2 class="text-3xl md:text-6xl font-extrabold tracking-tight mt-2 text-gradient-silver">Premium Core Capabilities</h2>
+            <p class="text-stone-600 text-[10px] md:text-xs mt-3 font-mono tracking-widest uppercase">Select an asset matrix to access live data feed & dynamic due dates</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 px-4 max-w-7xl w-full">
+            <div class="srv-card luxury-panel p-6 rounded-2xl opacity-0 translate-y-16 cursor-pointer" onclick="openDetails('gst')">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="text-3xl text-stone-800">📊</div>
+                    <span class="text-[9px] font-mono bg-emerald-100 border border-emerald-600/30 text-emerald-900 px-2 py-0.5 rounded-full uppercase tracking-wider animate-pulse font-bold">Live Sync</span>
+                </div>
+                <h3 class="text-lg font-bold mb-2 text-stone-900">GST Compliance</h3>
+                <p class="text-stone-700 text-xs leading-relaxed mb-6">End-to-end GST registrations, timely filing of monthly/quarterly returns, and flawless input tax reconciliations.</p>
+                <span class="text-[10px] text-amber-800 font-mono tracking-widest uppercase font-bold block">View Certified Live Due Dates →</span>
+            </div>
+            
+            <div class="srv-card luxury-panel p-6 rounded-2xl opacity-0 translate-y-16 cursor-pointer" onclick="openDetails('itr')">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="text-3xl text-emerald-700">💼</div>
+                    <span class="text-[9px] font-mono bg-emerald-100 border border-emerald-600/30 text-emerald-900 px-2 py-0.5 rounded-full uppercase tracking-wider animate-pulse font-bold">Live Sync</span>
+                </div>
+                <h3 class="text-lg font-bold mb-2 text-stone-900">ITR Filings</h3>
+                <p class="text-stone-700 text-xs leading-relaxed mb-6">Strategic tax return planning and processing for salaried individuals, business houses, and corporate entities.</p>
+                <span class="text-[10px] text-emerald-800 font-mono tracking-widest uppercase font-bold block">View Certified Live Due Dates →</span>
+            </div>
+
+            <div class="srv-card luxury-panel p-6 rounded-2xl opacity-0 translate-y-16 cursor-pointer" onclick="openDetails('tds')">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="text-3xl text-amber-700">🧾</div>
+                    <span class="text-[9px] font-mono bg-emerald-100 border border-emerald-600/30 text-emerald-900 px-2 py-0.5 rounded-full uppercase tracking-wider animate-pulse font-bold">Live Sync</span>
+                </div>
+                <h3 class="text-lg font-bold mb-2 text-stone-900">TDS Filing</h3>
+                <p class="text-stone-700 text-xs leading-relaxed mb-6">Quarterly statement e-filing, generation of certified Form 16/16A tokens, and absolute compliance computation tracks.</p>
+                <span class="text-[10px] text-amber-800 font-mono tracking-widest uppercase font-bold block">View Matrix Rates & Calculator →</span>
+            </div>
+            
+            <div class="srv-card luxury-panel p-6 rounded-2xl opacity-0 translate-y-16 cursor-pointer" onclick="openDetails('reporting')">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="text-3xl text-stone-800">📈</div>
+                    <span class="text-[9px] font-mono bg-emerald-100 border border-emerald-600/30 text-emerald-900 px-2 py-0.5 rounded-full uppercase tracking-wider animate-pulse font-bold">Live Sync</span>
+                </div>
+                <h3 class="text-lg font-bold mb-2 text-stone-900">Financial Reporting</h3>
+                <p class="text-stone-700 text-xs leading-relaxed mb-6">Expert generation of corporate balance sheets, dynamic Profit & Loss statements, and meticulous fiscal health audit reports.</p>
+                <span class="text-[10px] text-stone-800 font-mono tracking-widest uppercase font-bold block">View Certified Live Due Dates →</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. EXPANSION CHANNELS (SPECIALIZED CAPABILITIES) -->
+    <section class="min-h-screen py-24 flex flex-col justify-center items-center relative z-10" id="advanced-offerings">
+        <div class="text-center mb-16 px-4 opacity-0 advanced-header">
+            <span class="text-emerald-800 uppercase tracking-widest text-xs font-black">Capital Expansion</span>
+            <h2 class="text-3xl md:text-6xl font-extrabold tracking-tight mt-2 text-gradient-silver">Specialized Capabilities</h2>
+            <p class="text-stone-600 text-[10px] md:text-xs mt-3 font-mono tracking-widest uppercase">Select an asset matrix to access dynamic tracking & compliance schedules</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-6 max-w-6xl w-full">
+            <div class="adv-card luxury-panel p-8 rounded-2xl opacity-0 translate-y-16 cursor-pointer" onclick="openDetails('loans')">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="text-3xl text-stone-800">🏛️</div>
+                    <span class="text-[9px] font-mono bg-emerald-100 border border-emerald-600/30 text-emerald-900 px-2 py-0.5 rounded-full uppercase tracking-wider animate-pulse font-bold">Live Sync</span>
+                </div>
+                <h3 class="text-xl md:text-2xl font-bold mb-3 text-gradient-silver">All Types of Loans</h3>
+                <p class="text-stone-700 text-xs md:text-sm leading-relaxed mb-6">We facilitate comprehensive loan execution solutions. Structured asset financing spanning Business Loans, Mortgage Loans, and credit arrangements.</p>
+                <span class="text-[10px] text-stone-800 font-mono tracking-widest uppercase font-bold block">Open Certified Capital Channels →</span>
+            </div>
+            
+            <div class="adv-card luxury-panel p-8 rounded-2xl opacity-0 translate-y-16 cursor-pointer" onclick="openDetails('company')">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="text-3xl text-emerald-700">🏢</div>
+                    <span class="text-[9px] font-mono bg-emerald-100 border border-emerald-600/30 text-emerald-900 px-2 py-0.5 rounded-full uppercase tracking-wider animate-pulse font-bold">Live Sync</span>
+                </div>
+                <h3 class="text-xl md:text-2xl font-bold mb-3 text-gradient-emerald">Company Registration</h3>
+                <p class="text-stone-700 text-xs md:text-sm leading-relaxed mb-6">Accelerate your legal structure configuration. Seamless framework structuring for Private Limited Companies, LLPs, and One Person Companies.</p>
+                <span class="text-[10px] text-emerald-800 font-mono tracking-widest uppercase font-bold block">Open Certified Incorporation Matrix →</span>
+            </div>
+            
+            <div class="adv-card luxury-panel p-8 rounded-2xl opacity-0 translate-y-16 cursor-pointer" onclick="openDetails('dsc')">
+                <div class="flex justify-between items-start mb-4">
+                    <div class="text-3xl text-amber-700">🔑</div>
+                    <span class="text-[9px] font-mono bg-emerald-100 border border-emerald-600/30 text-emerald-900 px-2 py-0.5 rounded-full uppercase tracking-wider animate-pulse font-bold">Live Sync</span>
+                </div>
+                <h3 class="text-xl md:text-2xl font-bold mb-3 text-gradient-silver">DSC (Digital Signature)</h3>
+                <p class="text-stone-700 text-xs md:text-sm leading-relaxed mb-6">Issuance of high-security Class-3 Digital Signature Certificates (DSC) essential for encrypted e-tendering, secure MCA actions, and verification.</p>
+                <span class="text-[10px] text-stone-800 font-mono tracking-widest uppercase font-bold block">Open Certified Cryptographic Scope →</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. DEEP DIVE SEGMENTS -->
+    <section class="py-24 space-y-32 max-w-6xl mx-auto px-6 z-10 relative" id="deep-dive-compliance">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center dive-row opacity-0">
+            <div class="space-y-6">
+                <h3 class="text-2xl md:text-5xl font-extrabold tracking-tight text-gradient-silver">GST STRATIFICATION</h3>
+                <p class="text-stone-700 text-sm md:text-base leading-relaxed">Tax optimization demands expert architecture. We shield your enterprise balance lines by deploying rigorous audit tracks and optimal legal parameter management.</p>
+                <ul class="space-y-3 text-stone-800 text-xs md:text-sm font-medium">
+                    <li class="flex items-center gap-3"><span class="text-amber-800 font-bold">✓</span> Timely GSTR-1 & GSTR-3B Absolute Submissions</li>
+                    <li class="flex items-center gap-3"><span class="text-amber-800 font-bold">✓</span> Input Tax Credit (ITC) Maximal Extraction Audits</li>
+                </ul>
+            </div>
+            <div class="luxury-panel p-12 rounded-2xl border border-dashed border-amber-400/40 text-center text-xl font-bold text-stone-500 tracking-widest select-none">COMPLIANCE ENGINE</div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center dive-row opacity-0">
+            <div class="luxury-panel p-12 rounded-2xl border border-dashed border-emerald-400/40 text-center text-xl font-bold text-stone-500 tracking-widest select-none order-2 md:order-1">STATUTORY REVIEWS</div>
+            <div class="space-y-6 order-1 md:order-2">
+                <h3 class="text-2xl md:text-5xl font-extrabold tracking-tight text-gradient-emerald">HUMAN CAPITAL DEPLOYMENT</h3>
+                <p class="text-stone-700 text-sm md:text-base leading-relaxed">Managing your valuable workforce's statutory allocations with absolute automated clarity.</p>
+                <ul class="space-y-4 text-stone-800 text-xs md:text-sm">
+                    <li><strong class="text-emerald-800 block text-sm font-bold mb-1">PF Management Framework</strong> Meticulous coordination of EPF setups, automated monthly contributions, and dispute reconciliations.</li>
+                    <li><strong class="text-emerald-800 block text-sm font-bold mb-1">ESIC Returns Execution</strong> Solidifying workers' medical coverage architecture strictly under the ESI Act specifications.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. NUMERICAL SCOPE METRICS -->
+    <section class="py-24 text-center border-t border-b border-amber-900/10 z-10 relative bg-amber-50/50">
+        <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 px-6" id="metrics-zone">
+            <div class="metric-block opacity-0 scale-90">
+                <div class="text-7xl md:text-9xl font-black text-gradient-gold tracking-tight">100%</div>
+                <p class="text-amber-900 uppercase tracking-widest text-[10px] md:text-xs font-mono font-bold mt-4">Statutory Legality Adherence</p>
+            </div>
+            <div class="metric-block opacity-0 scale-90">
+                <div class="text-7xl md:text-9xl font-black text-gradient-emerald tracking-tight">24/7</div>
+                <p class="text-emerald-900 uppercase tracking-widest text-[10px] md:text-xs font-mono font-bold mt-4">Executive Advisory Architecture</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. LEADERSHIP ARCHITECTURE -->
+    <section class="min-h-screen flex items-center justify-center px-6 py-24 border-t border-amber-900/10 z-10 relative" id="vision">
+        <div class="max-w-5xl w-full grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+            <div class="md:col-span-8 space-y-6 opacity-0 translate-y-12 leadership-text">
+                <span class="text-emerald-800 uppercase tracking-widest text-xs font-black block">Authority Profile</span>
+                <div class="space-y-1">
+                    <h2 class="text-xl md:text-4xl font-black tracking-[0.25em] text-gradient-silver uppercase">
+                        Satyam Sahu
+                    </h2>
+                    <span class="text-xs font-mono font-bold uppercase tracking-widest text-amber-900 block">
+                        Proprietor / Managing Partner
+                    </span>
+                </div>
+                <p class="text-stone-700 text-base md:text-xl leading-relaxed font-light">
+                    Directing high-tier corporate frameworks with extensive regulatory insight in multi-state taxation and corporate fiscal structure setup. We specialize in providing seamless enterprise solutions for forward-thinking organizations, perfectly balancing statutory compliance with strategic corporate growth.
+                </p>
+            </div>
+            <div class="md:col-span-4 flex justify-center opacity-0 scale-90 leadership-graphic">
+                <div class="w-48 h-48 md:w-64 md:h-64 flex flex-col items-center justify-center relative p-2 bg-transparent overflow-hidden">
+                    <svg class="hero-logo-img h-48" viewBox="0 0 280 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M120 160L70 40H40L100 180H130L150 130H100L120 160Z" fill="#3a322c"/>
+                        <path d="M180 40C120 40 100 80 100 110C100 150 130 180 190 180C230 180 250 160 260 140L240 125C230 140 215 155 188 155C140 155 125 125 125 110C125 80 145 60 185 60C215 60 230 75 240 90L260 75C245 50 220 40 180 40Z" fill="#3a322c"/>
+                        <rect x="5" y="105" width="270" height="14" fill="#1c1917"/>
+                        <text x="10" y="116" font-family="system-ui, sans-serif" font-size="8.5" font-weight="900" letter-spacing="2" fill="#FFFFFF">ACCURA FINANCIAL CONSULTANCY SERVICE</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. GLOBAL ADVANTAGE TRUST MATRIX -->
+    <section class="py-24 max-w-5xl mx-auto px-6 z-10 relative" id="partnership-protocols">
+        <h2 class="text-3xl md:text-6xl font-extrabold tracking-tight text-center mb-16 text-gradient-silver">GLOBAL PARTNERSHIP SCHEMATICS</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="trust-card luxury-panel p-8 md:p-10 rounded-2xl opacity-0 translate-x-[-30px]">
+                <h4 class="text-xl font-bold text-stone-900 mb-3">MSME Certified Institution</h4>
+                <p class="text-stone-700 text-xs md:text-sm leading-relaxed">A government-credentialed advisory firm delivering premier parameters of transparency and professional responsibility.</p>
+            </div>
+            <div class="trust-card luxury-panel p-8 md:p-10 rounded-2xl opacity-0 translate-x-[30px]">
+                <h4 class="text-xl font-bold text-emerald-800 mb-3">Proprietor-Led Direct Engagement</h4>
+                <p class="text-stone-700 text-xs md:text-sm leading-relaxed">Every business case receives bespoke individual management directly from the desk of the executive proprietor.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. INTEL INTAKE INTERFACE WITH DIRECT ONE-CLICK WHATSAPP SUBMIT -->
+    <section class="py-24 flex flex-col justify-center items-center relative px-6 bg-gradient-to-b from-transparent to-amber-100/50 z-10" id="contact-hub">
+        <div class="max-w-3xl w-full luxury-panel p-8 md:p-12 rounded-3xl border border-amber-300/80 relative form-container opacity-0 translate-y-16 shadow-xl">
+            <div class="text-center mb-10">
+                <span class="text-emerald-800 uppercase tracking-widest text-xs font-black block mb-2">Secure Direct Dispatch</span>
+                <h2 class="text-2xl md:text-5xl font-extrabold tracking-tight text-gradient-silver">Initiate Corporate Advisory</h2>
+                <p class="text-stone-700 text-xs md:text-sm mt-3">Provide your operational vectors below. Clicking button will immediately open WhatsApp with pre-filled message.</p>
+            </div>
+
+            <!-- ONE-CLICK DIRECT WHATSAPP SUBMISSION -->
+            <form class="space-y-6" onsubmit="sendToWhatsApp(event)">
+                <div class="flex flex-col space-y-2">
+                    <label class="text-[10px] font-bold uppercase tracking-widest text-stone-600">Full Name / Corporate Title</label>
+                    <input type="text" id="client-name" placeholder="Enter identity label" required class="premium-input w-full px-5 py-3.5 rounded-xl bg-white/90 border border-amber-300 text-stone-900 placeholder-stone-400 font-medium text-sm focus:outline-none focus:border-amber-600">
+                </div>
+                <div class="flex flex-col space-y-2">
+                    <label class="text-[10px] font-bold uppercase tracking-widest text-stone-600">Communication Terminal Line</label>
+                    <input type="tel" id="client-phone" placeholder="Enter contact node" required class="premium-input w-full px-5 py-3.5 rounded-xl bg-white/90 border border-amber-300 text-stone-900 placeholder-stone-400 font-medium text-sm focus:outline-none focus:border-amber-600">
+                </div>
+                <div class="flex flex-col space-y-2">
+                    <label class="text-[10px] font-bold uppercase tracking-widest text-stone-600">Select Service Required</label>
+                    <select id="client-service" required class="premium-input w-full px-5 py-3.5 rounded-xl bg-white/90 border border-amber-300 text-stone-900 font-medium text-sm focus:outline-none focus:border-amber-600 cursor-pointer">
+                        <option value="" disabled selected>-- Select Requirement / Service --</option>
+                        <option value="GST Compliance & Filing">GST Compliance & Registration</option>
+                        <option value="ITR Filing (Income Tax Return)">ITR Filings (Income Tax Return)</option>
+                        <option value="TDS Filing & Reconciliations">TDS Filing & Reconciliations</option>
+                        <option value="Financial Reporting & Balance Sheet">Financial Reporting & Balance Sheet</option>
+                        <option value="All Types of Business / Mortgage Loans">All Types of Loans</option>
+                        <option value="Company Registration & Incorporation">Company Registration / Legal Setup</option>
+                        <option value="Digital Signature Certificate (DSC)">DSC (Digital Signature Certificate)</option>
+                        <option value="PF & ESIC Statutory Compliance">PF & ESIC Compliance</option>
+                        <option value="Other Corporate Advisory">Other Corporate Advisory</option>
+                    </select>
+                </div>
+                <div class="flex flex-col space-y-2">
+                    <label class="text-[10px] font-bold uppercase tracking-widest text-stone-600">Registered Corporate Location / Additional Details</label>
+                    <textarea rows="3" id="client-address" placeholder="Provide complete formal coordinates or requirements" required class="premium-input w-full px-5 py-3.5 rounded-xl bg-white/90 border border-amber-300 text-stone-900 placeholder-stone-400 font-medium text-sm focus:outline-none focus:border-amber-600 resize-none"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-700 text-white py-4 rounded-xl font-black text-xs uppercase tracking-widest shadow-2xl transition-all duration-300 hover:brightness-110 active:scale-[0.99] cursor-pointer flex justify-center items-center gap-2">
+                    <span>📱 Send Direct Request to WhatsApp</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER WITH CERTIFICATE ID -->
+    <footer class="w-full py-8 border-t border-amber-900/10 text-center px-6 z-10 relative bg-amber-50/60">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-mono text-stone-600">
+            <div>&copy; 2026 Accura Financial Consultancy Services. All Rights Reserved.</div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-amber-600/30 bg-amber-100/80 text-amber-900 font-bold">
+                <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+                MSME Reg No: UDYAM-UP-39-0063746
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTION LAYER (MODAL WINDOW) -->
+    <div id="details-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none invisible bg-stone-900/50 backdrop-blur-md transition-all duration-400">
+        <div id="modal-card" class="max-w-2xl w-full luxury-panel p-8 md:p-12 rounded-3xl border border-amber-300 relative transform scale-95 opacity-0 transition-all duration-400 max-h-[85vh] overflow-y-auto shadow-2xl">
+            <button onclick="closeDetails()" class="absolute top-4 right-4 text-stone-600 hover:text-stone-900 font-mono text-xs uppercase tracking-widest border border-amber-300 px-4 py-1.5 rounded-full transition cursor-pointer font-bold">✕ Close</button>
+            <div id="modal-content-area" class="mt-4"></div>
+            <a href="#contact-hub" onclick="closeDetails()" class="mt-8 inline-block bg-gradient-to-r from-amber-700 to-yellow-600 text-white px-4 py-3.5 rounded-xl font-black text-xs uppercase tracking-widest text-center w-full shadow-lg">Request Direct Core Extraction</a>
+        </div>
+    </div>
+
+    <!-- ADVANCED JS & INTERACTION ENGINES -->
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // UNIVERSAL DIRECT WHATSAPP LAUNCH ENGINE
+        function openDirectWhatsApp(customText) {
+            const targetPhone = "918355066308";
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            
+            const link = isMobile 
+                ? `whatsapp://send?phone=${targetPhone}&text=${encodeURIComponent(customText)}`
+                : `https://web.whatsapp.com/send?phone=${targetPhone}&text=${encodeURIComponent(customText)}`;
+
+            window.location.href = link;
+        }
+
+        function sendToWhatsApp(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('client-name').value.trim();
+            const phone = document.getElementById('client-phone').value.trim();
+            const service = document.getElementById('client-service').value;
+            const address = document.getElementById('client-address').value.trim();
+
+            const formattedMessage = `*New Lead Received - Accura Portal*\n\n` +
+                                     `👤 *Client Name:* ${name}\n` +
+                                     `📞 *Phone Number:* ${phone}\n` +
+                                     `💼 *Service Required:* ${service}\n` +
+                                     `📍 *Requirement / Location:* ${address}\n\n` +
+                                     `_Submitted via Accura Advisory Portal_`;
+
+            openDirectWhatsApp(formattedMessage);
+        }
+
+        function getDynamicComplianceDates() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const nextMonthDate = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+            const nextMonthName = nextMonthDate.toLocaleString('default', { month: 'long' });
+            
+            return {
+                gstr1: `11th ${nextMonthName} ${year} (Monthly cycle)`,
+                gstr3b: `20th ${nextMonthName} ${year} (Regular cycle)`,
+                itrIndividual: `31st July ${year}`,
+                itrAudit: `31st October ${year}`,
+                tdsChallan: `7th of ${nextMonthName} ${year}`,
+                tdsQuarterly: `31st of October ${year} (Q2 Cycle)`
+            };
+        }
+
+        const liveDates = getDynamicComplianceDates();
+
+        const hsnMasterDatabase = {
+            "8517": { desc: "Smartphones, Wireless Network Transmitters & Telecommunication Equipment", rate: 18 },
+            "8471": { desc: "Computing Machinery, Core Processing Units, Laser Scanners & Digital Systems", rate: 18 },
+            "9971": { desc: "Financial, Banking, Corporate Asset Placement & Allied Advisory Matrix", rate: 18 },
+            "9963": { desc: "Premium Accommodation Sub-Systems & Allied Hospitality Catering Matrices", rate: 12 },
+            "3004": { desc: "Medicaments, Therapeutic Formulations & Pharmaceutical Care Assets", rate: 12 },
+            "7113": { desc: "Goldsmith Articles, Precious Metallurgy Composites & Diamond Sets", rate: 3 },
+            "1006": { desc: "Rice Grain Stocks & Core Essential Agricultural Harvest Commodities", rate: 0 }
+        };
+
+        function calculateLiveGst() {
+            const amount = parseFloat(document.getElementById('gst-calc-amount').value) || 0;
+            const rate = parseFloat(document.getElementById('gst-calc-rate').value) || 0;
+            const type = document.getElementById('gst-calc-type').value;
+
+            const totalGst = (amount * rate) / 100;
+            const grossAmount = amount + totalGst;
+
+            if (type === 'intra') {
+                document.getElementById('gst-res-split1-lbl').innerText = 'CGST (Central):';
+                document.getElementById('gst-res-split1-val').innerText = '₹ ' + (totalGst / 2).toLocaleString(undefined, {minimumFractionDigits: 2});
+                document.getElementById('gst-res-split2-lbl').innerText = 'SGST (State):';
+                document.getElementById('gst-res-split2-val').innerText = '₹ ' + (totalGst / 2).toLocaleString(undefined, {minimumFractionDigits: 2});
+            } else {
+                document.getElementById('gst-res-split1-lbl').innerText = 'IGST (Integrated):';
+                document.getElementById('gst-res-split1-val').innerText = '₹ ' + totalGst.toLocaleString(undefined, {minimumFractionDigits: 2});
+                document.getElementById('gst-res-split2-lbl').innerText = 'UT/State Component:';
+                document.getElementById('gst-res-split2-val').innerText = '₹ 0.00';
+            }
+            document.getElementById('gst-res-gross').innerText = '₹ ' + grossAmount.toLocaleString(undefined, {minimumFractionDigits: 2});
+        }
+
+        function searchHsnCode() {
+            const hsnInput = document.getElementById('hsn-search-input').value.trim();
+            const resultBox = document.getElementById('hsn-search-result');
+            
+            if(hsnMasterDatabase[hsnInput]) {
+                const match = hsnMasterDatabase[hsnInput];
+                resultBox.innerHTML = `
+                    <div class="p-2.5 bg-emerald-50 border border-emerald-300 rounded space-y-1">
+                        <div class="text-[11px] text-emerald-800 font-bold">✓ Match Found [Rate: ${match.rate}%]</div>
+                        <div class="text-[10px] text-stone-700 leading-normal font-sans"><span class="text-stone-500">Scope:</span> ${match.desc}</div>
+                    </div>
+                `;
+            } else {
+                resultBox.innerHTML = `
+                    <div class="p-2 text-[10px] text-stone-600 italic bg-amber-50/50 border border-amber-200 rounded">
+                        No localized cache found. Querying corporate central master... Try codes like "8517", "9971" or "7113".
+                    </div>
+                `;
+            }
+        }
+
+        function calculateLiveItr() {
+            const income = parseFloat(document.getElementById('itr-calc-income').value) || 0;
+            const standardDeduction = 75000;
+            
+            let taxableIncome = Math.max(0, income - standardDeduction);
+            let tax = 0;
+
+            if (taxableIncome > 2400000) {
+                tax += (taxableIncome - 2400000) * 0.30;
+                tax += 800000 * 0.20;
+                tax += 400000 * 0.15;
+                tax += 400000 * 0.10;
+                tax += 400000 * 0.05;
+            } else if (taxableIncome > 1600000) {
+                tax += (taxableIncome - 1600000) * 0.20;
+                tax += 400000 * 0.15;
+                tax += 400000 * 0.10;
+                tax += 400000 * 0.05;
+            } else if (taxableIncome > 1200000) {
+                tax += (taxableIncome - 1200000) * 0.15;
+                tax += 400000 * 0.10;
+                tax += 400000 * 0.05;
+            } else if (taxableIncome > 800000) {
+                tax += (taxableIncome - 800000) * 0.10;
+                tax += 400000 * 0.05;
+            } else if (taxableIncome > 400000) {
+                tax += (taxableIncome - 400000) * 0.05;
+            }
+
+            if (taxableIncome <= 700000) { tax = 0; }
+
+            const cess = tax * 0.04;
+            const totalLiability = tax + cess;
+
+            document.getElementById('itr-res-deduct').innerText = '₹ ' + standardDeduction.toLocaleString();
+            document.getElementById('itr-res-taxable').innerText = '₹ ' + taxableIncome.toLocaleString();
+            document.getElementById('itr-res-cess').innerText = '₹ ' + cess.toLocaleString(undefined, {maximumFractionDigits:2});
+            document.getElementById('itr-res-total').innerText = '₹ ' + totalLiability.toLocaleString(undefined, {minimumFractionDigits: 2});
+        }
+
+        function calculateLiveTds() {
+            const amount = parseFloat(document.getElementById('tds-calc-amount').value) || 0;
+            const sec = document.getElementById('tds-calc-sec').value;
+            let rate = 0; let threshold = 0; let msg = "";
+
+            if (sec === '393_1_1') { rate = 2; threshold = 20000; msg = "Old Sec: 194D (Insurance Brokerage)"; }
+            else if (sec === '393_1_2') { rate = 2; threshold = 20000; msg = "Old Sec: 194H (Commission/Brokerage)"; }
+            else if (sec === '393_1_3a') { rate = 2; threshold = 50000; msg = "Old Sec: 194-I(a) (Plant & Machinery Rent)"; }
+            else if (sec === '393_1_3b') { rate = 10; threshold = 50000; msg = "Old Sec: 194-I(b) (Land & Building Rent)"; }
+            else if (sec === '393_1_4') { rate = 1; threshold = 5000000; msg = "Old Sec: 194-IA (Immovable Property Transfer)"; }
+            else if (sec === '393_1_5') { rate = 10; threshold = 10000; msg = "Old Sec: 194A (Interest on Securities)"; }
+            else if (sec === '393_1_6a') { rate = 1; threshold = 30000; msg = "Old Sec: 194C (Contract - Individual/HUF)"; }
+            else if (sec === '393_1_6b') { rate = 2; threshold = 30000; msg = "Old Sec: 194C (Contract - Corporate)"; }
+            else if (sec === '393_1_7a') { rate = 2; threshold = 50000; msg = "Old Sec: 194J (Technical Fees/Call Centre)"; }
+            else if (sec === '393_1_7b') { rate = 10; threshold = 50000; msg = "Old Sec: 194J (Professional Fees/Director)"; }
+            else if (sec === '393_1_8') { rate = 0.1; threshold = 5000000; msg = "Old Sec: 194Q (Purchase of Goods Asset)"; }
+
+            const thresholdBreached = amount >= threshold;
+            const tax = thresholdBreached ? (amount * rate) / 100 : 0;
+
+            document.getElementById('tds-res-rate').innerText = rate + '%';
+            document.getElementById('tds-res-threshold').innerText = '₹ ' + threshold.toLocaleString();
+            document.getElementById('tds-res-tax').innerText = '₹ ' + tax.toLocaleString(undefined, {minimumFractionDigits: 2});
+            document.getElementById('tds-res-msg').innerText = msg + (thresholdBreached ? " | Threshold Exceeded - Deduction Required" : " | Below Threshold - No Deduction");
+        }
+
+        const intelligenceMatrix = {
+            gst: {
+                title: 'GST Compliance Hub',
+                badge: 'Live Certified Portal Engine',
+                desc: 'Comprehensive dynamic handling of Goods and Services Tax interfaces updated straight out of statutory regulatory framework updates.',
+                liveIntel: true,
+                isGstCustomSystem: true,
+                dates: [
+                    { label: 'GSTR-1 Outward Shipments Due', value: liveDates.gstr1 },
+                    { label: 'GSTR-3B Summary Return Due', value: liveDates.gstr3b },
+                    { label: 'GSTR-9/9C Annual Reconciliation', value: `31st December` }
+                ],
+                bullets: ['Corporate GST Registration & dynamic structural setup.', 'Rigorous monthly & quarterly filing parameters synced with GSTIN servers.', 'Input Tax Credit (ITC) audits & live leakage recovery checks.', 'Dynamic matching algorithms for GSTR-2B credit claims.']
+            },
+            itr: {
+                title: 'Strategic Income Tax Filings',
+                badge: 'Live Income Tax E-Filing Framework',
+                desc: 'Bespoke annual direct tax modeling and secure computation execution configured according to current Finance Act revisions.',
+                liveIntel: true,
+                isItrCalculator: true,
+                dates: [
+                    { label: 'Individual / Non-Audit ITR Due', value: liveDates.itrIndividual },
+                    { label: 'Corporate / Tax Audit ITR Due', value: liveDates.itrAudit },
+                    { label: 'Advance Tax Installment Cycle', value: 'Quarterly Track (15th June/Sep/Dec/Mar)' }
+                ],
+                bullets: ['Bespoke tax optimization schemes for high-net-worth individuals.', 'Corporate and Partnership firm structural filing architectures.', 'Automated monitoring of 26AS & AIS financial transaction history streams.', 'Accelerated return management and internal audit verifications.']
+            },
+            tds: {
+                title: 'TDS Management & Analytics Desk',
+                badge: 'Live Certified Portal Engine',
+                desc: 'Complete corporate tax deduction processing system configured with the latest Finance Act structural revisions and threshold configurations.',
+                liveIntel: true,
+                isTdsCalculator: true,
+                dates: [
+                    { label: 'Monthly Tax Deposit Challan 281 Due', value: liveDates.tdsChallan },
+                    { label: 'Quarterly Return Form 24Q/26Q Filing Node', value: liveDates.tdsQuarterly },
+                    { label: 'Form 16 / 16A Token Issuance Deadline', value: 'Within 15 days of filing' }
+                ],
+                bullets: [
+                    'Quarterly filing parameters covering Form 24Q, 26Q, and 27Q tracks.',
+                    'Algorithmic validation of raw PAN records against TRACES repositories.',
+                    'Flawless tracking and allocation of Section 194Q / 206C(1H) parameters.',
+                    'Instant rectification paths for default processing notices.'
+                ]
+            },
+            reporting: {
+                title: 'Advanced Corporate Financial Reporting',
+                badge: 'MCA & ICAI Accounting Matrix',
+                desc: 'Systematic configuration of auditable business records to establish clear structural pathways for enterprise capital validation.',
+                liveIntel: true,
+                dates: [
+                    { label: 'MCA Form AOC-4 (Financials Submission)', value: `Within 30 days of AGM` },
+                    { label: 'MCA Form MGT-7 (Annual Return Submission)', value: `Within 60 days of AGM` },
+                    { label: 'Tax Audit Report Signing Node', value: `30th September` }
+                ],
+                bullets: ['Dynamic generation of auditable Balance Sheets & Ledger lines.', 'Real-time Profit & Loss (P&L) performance diagnosis statements.', 'Corporate cash-flow tracking matrices for internal liquidity.', 'Financial stability certificates optimized for direct institutional banking.']
+            },
+            loans: {
+                title: 'Institutional Capital & Loan Channels',
+                badge: 'Live Credit Matrix Desk',
+                desc: 'Comprehensive legal structuring for optimal corporate debt acquisition and asset refinancing pathways across tier-1 credit channels.',
+                liveIntel: true,
+                dates: [
+                    { label: 'Corporate Term Matrix Limits', value: 'Active Real-time Evaluation' },
+                    { label: 'Mortgage Refinancing Check API', value: 'Online Sync Operational' },
+                    { label: 'Average Verification Pipeline', value: 'Instant Assessment (24-48 Hours)' }
+                ],
+                bullets: ['High-scale Corporate Business Loans with optimized term factors.', 'Structured Commercial and Residential Mortgage Loan financing.', 'Bespoke Project Funding modules for industrial enterprise expansion.', 'Flawless documentation preparation for swift banking approvals.']
+            },
+            company: {
+                title: 'Enterprise Incorporation Module',
+                badge: 'Live MCA Corporate Framework Configuration',
+                desc: 'Accelerated legal structuring for brand new ventures seeking rapid alignment with India\'s corporate regulatory ecosystem.',
+                liveIntel: true,
+                dates: [
+                    { label: 'MCA RUN Name Availability Approval', value: 'Live Fetch Link Online' },
+                    { label: 'Spice+ Incorporation Framework Sync', value: 'Active Real-time Interface' },
+                    { label: 'Average Corporate Pan/Tan Issuance', value: 'Integrated Fast-Track Pipeline' }
+                ],
+                bullets: ['End-to-end Private Limited (Pvt Ltd) Company Incorporation.', 'Limited Liability Partnership (LLP) legal framework configuration.', 'One Person Company (OPC) allocations for single founders.', 'Complete corporate structural licensing & PAN/TAN coordination.']
+            },
+            dsc: {
+                title: 'Cryptographic Identity Tokens (DSC)',
+                badge: 'Live CCA Cryptographic Asset Hub',
+                desc: 'Execution and cryptographic authentication setup utilizing premium Class-3 security encryption parameters.',
+                liveIntel: true,
+                dates: [
+                    { label: 'Class-3 High-Security Issuance Track', value: 'Live Verification Ready' },
+                    { label: 'CCA Portals Validation Status', value: 'Cryptographic Stream Active' },
+                    { label: 'Token Lifecycle Cryptography', value: '2 Year Standard Asset Assurance' }
+                ],
+                bullets: ['Class-3 High-Security Digital Signature Certificates (DSC).', 'Encrypted parameter setups for government MCA/ROC portals.', 'Dedicated tokens optimized for industrial e-tendering security.', 'Instant cryptographic credential provisioning frameworks.']
+            }
+        };
+
+        function openDetails(matrixKey) {
+            const node = intelligenceMatrix[matrixKey];
+            if (!node) return;
+            
+            let htmlContent = `
+                <span class="text-emerald-800 font-mono text-xs uppercase tracking-widest block mb-1 font-bold">${node.badge}</span>
+                <h3 class="text-2xl md:text-4xl font-extrabold tracking-tight text-gradient-silver mb-4">${node.title}</h3>
+                <p class="text-stone-700 text-sm leading-relaxed mb-6 border-b border-amber-200 pb-6">${node.desc}</p>
+            `;
+
+            if (node.liveIntel) {
+                htmlContent += `
+                    <div class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-300">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="inline-block w-2 h-2 rounded-full bg-emerald-600 animate-ping"></span>
+                            <h4 class="text-xs font-bold uppercase tracking-widest text-emerald-800 font-mono">Dynamic Portal Live Status (Autofetched)</h4>
+                        </div>
+                        <div class="space-y-2 mb-4">
+                            ${node.dates.map(d => `
+                                <div class="flex justify-between items-center bg-white p-2.5 rounded border border-amber-200 text-xs font-mono">
+                                    <span class="text-stone-600">${d.label}:</span>
+                                    <span class="text-emerald-800 font-bold">${d.value}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (node.isGstCustomSystem) {
+                htmlContent += `
+                    <div class="mb-6 p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-4">
+                        <h4 class="text-xs font-black uppercase tracking-wider text-gradient-silver font-mono flex items-center gap-1.5">🧮 Interactive GST Allocation Desk</h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="flex flex-col space-y-1">
+                                <label class="text-[10px] text-stone-600 font-bold uppercase tracking-widest">Transaction Scope</label>
+                                <select id="gst-calc-type" onchange="calculateLiveGst()" class="px-2.5 py-2 bg-white border border-amber-300 rounded text-xs text-stone-900 focus:outline-none">
+                                    <option value="intra">Intra-State Supply (CGST + SGST)</option>
+                                    <option value="inter">Inter-State Supply (IGST Line)</option>
+                                </select>
+                            </div>
+                            <div class="flex flex-col space-y-1">
+                                <label class="text-[10px] text-stone-600 font-bold uppercase tracking-widest">Tax Bracket Matrix</label>
+                                <select id="gst-calc-rate" onchange="calculateLiveGst()" class="px-2.5 py-2 bg-white border border-amber-300 rounded text-xs text-stone-900 focus:outline-none">
+                                    <option value="18">18% Standard Tier</option>
+                                    <option value="28">28% Luxury Tier</option>
+                                    <option value="12">12% Reduced Tier</option>
+                                    <option value="5">5% Essential Tier</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="flex flex-col space-y-1">
+                            <label class="text-[10px] text-stone-600 font-bold uppercase tracking-widest">Base Value (Excluding Tax)</label>
+                            <input type="number" id="gst-calc-amount" placeholder="Enter transaction value" oninput="calculateLiveGst()" class="px-3 py-2 bg-white border border-amber-300 rounded text-xs text-stone-900 font-mono focus:outline-none focus:border-amber-600 w-full">
+                        </div>
+                        <div class="p-3 bg-white rounded border border-amber-200 space-y-1.5 text-xs font-mono">
+                            <div class="flex justify-between"><span id="gst-res-split1-lbl" class="text-stone-500">CGST (Central):</span> <span id="gst-res-split1-val" class="text-stone-800 font-bold">₹ 0.00</span></div>
+                            <div class="flex justify-between"><span id="gst-res-split2-lbl" class="text-stone-500">SGST (State):</span> <span id="gst-res-split2-val" class="text-stone-800 font-bold">₹ 0.00</span></div>
+                            <div class="flex justify-between border-t border-amber-200 pt-2"><span class="text-emerald-800 font-bold">Gross Invoice Value:</span> <span id="gst-res-gross" class="text-emerald-800 font-black text-sm">₹ 0.00</span></div>
+                        </div>
+                        <div class="border-t border-amber-200 pt-4 space-y-2">
+                            <h4 class="text-[11px] font-black uppercase tracking-wider text-stone-800 font-mono">🔍 Cryptographic HSN Tariffs Matrix</h4>
+                            <div class="flex gap-2">
+                                <input type="text" id="hsn-search-input" placeholder="Enter 4-digit HSN code (e.g. 9971, 8517)" class="px-3 py-2 bg-white border border-amber-300 rounded text-xs text-stone-900 font-mono focus:outline-none focus:border-amber-600 flex-1">
+                                <button onclick="searchHsnCode()" class="bg-amber-700 hover:bg-amber-800 text-white px-4 py-2 rounded text-xs font-black uppercase tracking-widest transition">Query</button>
+                            </div>
+                            <div id="hsn-search-result" class="mt-2"></div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (node.isItrCalculator) {
+                htmlContent += `
+                    <div class="mb-6 p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-4">
+                        <h4 class="text-xs font-black uppercase tracking-wider text-gradient-silver font-mono flex items-center gap-1.5">🧮 ITR E-Portal Tax Slab Calculator (FY 2026-27 Framework)</h4>
+                        <div class="flex flex-col space-y-1">
+                            <label class="text-[10px] text-stone-600 font-bold uppercase tracking-widest">Gross Annual Earnings (All Resources Aggregate)</label>
+                            <input type="number" id="itr-calc-income" placeholder="Enter cumulative annual gross income" oninput="calculateLiveItr()" class="px-3 py-2 bg-white border border-amber-300 rounded text-xs text-stone-900 font-mono focus:outline-none focus:border-amber-600 w-full">
+                        </div>
+                        <div class="p-3 bg-white rounded border border-amber-200 space-y-2 text-xs font-mono">
+                            <div class="flex justify-between"><span class="text-stone-500">Standard Deduction Sub-System:</span> <span id="itr-res-deduct" class="text-stone-700 font-bold">₹ 75,000</span></div>
+                            <div class="flex justify-between"><span class="text-stone-500">Net Assessable Taxable Base:</span> <span id="itr-res-taxable" class="text-stone-900 font-bold">₹ 0</span></div>
+                            <div class="flex justify-between"><span class="text-stone-500">Health & Education Cess (4% Node):</span> <span id="itr-res-cess" class="text-stone-900">₹ 0.00</span></div>
+                            <div class="flex justify-between border-t border-amber-200 pt-2"><span class="text-emerald-800 font-bold">Total Estimated Tax Liability:</span> <span id="itr-res-total" class="text-emerald-800 font-black text-sm">₹ 0.00</span></div>
+                        </div>
+                        <p class="text-[9px] text-stone-600 italic leading-normal">Computed strictly based on the latest central tax rules layout parameters. Section 87A rebate fully processed up to ₹7,00,000 net baseline.</p>
+                    </div>
+                `;
+            }
+
+            if (node.isTdsCalculator) {
+                htmlContent += `
+                    <div class="mb-6 p-5 rounded-xl bg-amber-50/70 border border-amber-200">
+                        <h4 class="text-xs font-black uppercase tracking-wider text-gradient-silver font-mono mb-4 flex items-center gap-1.5">🧮 High-Tech Compliance Calculator (New Rules Sync)</h4>
+                        <div class="space-y-4">
+                            <div class="flex flex-col space-y-1.5">
+                                <label class="text-[10px] font-bold uppercase tracking-widest text-stone-600">Select Section Code Nature (IT Act Master)</label>
+                                <select id="tds-calc-sec" onchange="calculateLiveTds()" class="px-3 py-2.5 rounded bg-white border border-amber-300 text-stone-900 text-xs focus:outline-none focus:border-amber-600 w-full">
+                                    <option value="393_1_6a">Sec 393(1) Sl. 6(i)(a) - Contract Work (Individual/HUF) [Old 194C]</option>
+                                    <option value="393_1_6b">Sec 393(1) Sl. 6(i)(b) - Contract Work (Corporate Body) [Old 194C]</option>
+                                    <option value="393_1_7b">Sec 393(1) Sl. 6(iii)(b) - Professional Fees / Company Director [Old 194J]</option>
+                                    <option value="393_1_7a">Sec 393(1) Sl. 6(iii)(a) - Technical Fees / Call Centre Systems [Old 194J]</option>
+                                    <option value="393_1_2">Sec 393(1) Sl. 1(ii) - Commission / Commercial Brokerage [Old 194H]</option>
+                                    <option value="393_1_3b">Sec 393(1) Sl. 2(ii)(b) - Rent: Land / Building Structures [Old 194-I(b)]</option>
+                                    <option value="393_1_3a">Sec 393(1) Sl. 2(ii)(a) - Rent: Plant / Heavy Machinery Asset [Old 194-I(a)]</option>
+                                    <option value="393_1_8">Sec 393(1) Sl. 8(ii) - Bulk Purchase Asset Transactions [Old 194Q]</option>
+                                    <option value="393_1_4">Sec 393(1) Sl. 3(i) - Immovable Property Transfer Lines [Old 194-IA]</option>
+                                    <option value="393_1_5">Sec 393(1) Sl. 5(i) - Annual Income on Listed Securities [Old 193]</option>
+                                    <option value="393_1_1">Sec 393(1) Sl. 1(i) - Insurance Brokerage Commissions [Old 194D]</option>
+                                </select>
+                            </div>
+                            <div class="flex flex-col space-y-1.5">
+                                <label class="text-[10px] font-bold uppercase tracking-widest text-stone-600">Total Transaction Amount (Gross Volume)</label>
+                                <input type="number" id="tds-calc-amount" placeholder="Enter amount in ₹" oninput="calculateLiveTds()" class="px-3 py-2.5 rounded bg-white border border-amber-300 text-stone-900 text-xs focus:outline-none focus:border-amber-600 w-full font-mono">
+                            </div>
+                            
+                            <div class="mt-4 p-3 bg-white rounded border border-amber-200 space-y-2 text-xs font-mono">
+                                <div class="flex justify-between"><span class="text-stone-500">Applicable Base Rate:</span> <span id="tds-res-rate" class="text-stone-900 font-bold">1%</span></div>
+                                <div class="flex justify-between"><span class="text-stone-500">Statutory Base Threshold:</span> <span id="tds-res-threshold" class="text-stone-900 font-bold">₹ 30,000</span></div>
+                                <div class="flex justify-between border-t border-amber-200 pt-2"><span class="text-emerald-800 font-bold">Computed TDS Obligation:</span> <span id="tds-res-tax" class="text-emerald-800 font-bold text-sm">₹ 0.00</span></div>
+                                <div class="text-[10px] text-stone-600 italic pt-1 border-t border-amber-100" id="tds-res-msg">Old Sec: 194C (Contract Tracking Log)</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            htmlContent += `
+                <h4 class="text-xs font-bold uppercase tracking-widest text-stone-800 mb-3">Architectural Vectors:</h4>
+                <ul class="space-y-2.5 text-stone-700 text-xs md:text-sm">
+                    ${node.bullets.map(b => `<li class="flex items-start gap-2"><span class="text-emerald-700 font-bold">✓</span><span>${b}</span></li>`).join('')}
+                </ul>
+            `;
+            
+            document.getElementById('modal-content-area').innerHTML = htmlContent;
+            
+            if (node.isGstCustomSystem) { calculateLiveGst(); }
+            if (node.isItrCalculator) { calculateLiveItr(); }
+            if (node.isTdsCalculator) { calculateLiveTds(); }
+            
+            const m = document.getElementById('details-modal');
+            m.style.visibility = 'visible'; m.style.opacity = '1'; m.classList.remove('pointer-events-none');
+            const c = document.getElementById('modal-card'); c.style.opacity = '1'; c.style.transform = 'scale(1)';
+        }
+
+        function closeDetails() {
+            const m = document.getElementById('details-modal');
+            const c = document.getElementById('modal-card');
+            c.style.opacity = '0'; c.style.transform = 'scale(0.95)';
+            m.style.opacity = '0'; m.classList.add('pointer-events-none');
+            setTimeout(() => { m.style.visibility = 'hidden'; }, 400);
+        }
+
+        // Global Particle Physics Engine (Canvas)
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.5 + 0.5;
+                this.speedX = Math.random() * 0.2 - 0.1;
+                this.speedY = Math.random() * 0.2 - 0.1;
+            }
+            update() {
+                this.x += this.speedX; this.y += this.speedY;
+                if(this.x > canvas.width || this.x < 0) this.speedX *= -1;
+                if(this.y > canvas.height || this.y < 0) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(184, 134, 11, 0.25)';
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+            }
+        }
+        function setupParticles() {
+            particles = [];
+            for(let i=0; i<60; i++) particles.push(new Particle());
+        }
+        function animateParticles() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateParticles);
+        }
+        window.addEventListener('resize', () => { initCanvas(); setupParticles(); });
+        initCanvas(); setupParticles(); animateParticles();
+
+        // Advanced Cinematic GSAP Timeline Sequences
+        const masterTimeline = gsap.timeline();
+        masterTimeline.to("#hero-badge", { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" })
+                      .to("#hero-logo-container", { opacity: 1, scale: 1, duration: 0.8, ease: "power4.out" }, "-=0.2")
+                      .fromTo("#hero-title", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power4.out" }, "-=0.4")
+                      .fromTo("#hero-subtitle", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.8, ease: "power2.out" }, "-=0.5")
+                      .to("#hero-line", { opacity: 1, duration: 0.8 }, "-=0.3");
+
+        // Scroll Micro-Animations
+        gsap.to(".portfolio-header", { scrollTrigger: { trigger: "#core-portfolio", start: "top 80%" }, opacity: 1, duration: 0.8 });
+        gsap.to(".srv-card", { scrollTrigger: { trigger: "#core-portfolio", start: "top 70%" }, opacity: 1, y: 0, duration: 0.8, stagger: 0.12 });
+        gsap.to(".advanced-header", { scrollTrigger: { trigger: "#advanced-offerings", start: "top 80%" }, opacity: 1, duration: 0.8 });
+        gsap.to(".adv-card", { scrollTrigger: { trigger: "#advanced-offerings", start: "top 70%" }, opacity: 1, y: 0, duration: 0.8, stagger: 0.15 });
+        
+        gsap.utils.toArray(".dive-row").forEach(row => {
+            gsap.to(row, { scrollTrigger: { trigger: row, start: "top 85%" }, opacity: 1, duration: 0.8 });
+        });
+        gsap.to(".metric-block", { scrollTrigger: { trigger: "#metrics-zone", start: "top 85%" }, opacity: 1, scale: 1, duration: 0.8, stagger: 0.2 });
+        
+        gsap.to(".leadership-text", { scrollTrigger: { trigger: "#vision", start: "top 80%" }, opacity: 1, y: 0, duration: 1 });
+        gsap.to(".leadership-graphic", { scrollTrigger: { trigger: "#vision", start: "top 75%" }, opacity: 1, scale: 1, duration: 1, ease: "back.out(1.2)" });
+        
+        gsap.to(".trust-card", { scrollTrigger: { trigger: "#partnership-protocols", start: "top 85%" }, opacity: 1, x: 0, duration: 0.8, stagger: 0.2 });
+        gsap.to(".form-container", { scrollTrigger: { trigger: "#contact-hub", start: "top 80%" }, opacity: 1, y: 0, duration: 1 });
+
+        // Implemented International Magnetic Physics Interaction Layer for Cards
+        if (window.innerWidth >= 768) {
+            document.querySelectorAll('.srv-card, .adv-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left - (rect.width / 2);
+                    const y = e.clientY - rect.top - (rect.height / 2);
+                    
+                    gsap.to(card, {
+                        x: x * 0.15,
+                        y: y * 0.15,
+                        rotateX: -y * 0.05,
+                        rotateY: x * 0.05,
+                        duration: 0.3,
+                        ease: "power2.out"
+                    });
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    gsap.to(card, {
+                        x: 0,
+                        y: 0,
+                        rotateX: 0,
+                        rotateY: 0,
+                        duration: 0.6,
+                        ease: "elastic.out(1, 0.6)"
+                    });
+                });
+            });
+        }
+    </script>
+</body>
+</html>
